@@ -133,13 +133,60 @@ self.addEventListener('sync', (event) => {
   }
 });
 
+// Helper to clean redirect flags from response for WebKit compliance
+function cleanRedirectResponse(response) {
+  if (!response || !response.redirected) {
+    return response;
+  }
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers: response.headers,
+  });
+}
+
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
+
+  // 1. Handle page navigation requests with a Network-First strategy and custom client-side redirect fallback.
+  // This bypasses WebKit's "Response served by service worker has redirections" error.
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      (async () => {
+        try {
+          // Force redirect mode to 'follow' so the service worker can follow the redirect
+          // and find out the final URL.
+          const requestClone = new Request(event.request, { redirect: 'follow' });
+          const response = await fetch(requestClone);
+          
+          if (response.redirected && response.url) {
+            return new Response(
+              `<html><body><script>window.location.replace(${JSON.stringify(response.url)});</script></body></html>`,
+              {
+                status: 200,
+                headers: { 'Content-Type': 'text/html' }
+              }
+            );
+          }
+          
+          return cleanRedirectResponse(response);
+        } catch (error) {
+          console.warn('Navigation fetch failed, serving offline page:', error);
+          const cached = await caches.match('/');
+          if (cached) {
+            return cleanRedirectResponse(cached);
+          }
+          throw error;
+        }
+      })()
+    );
+    return;
+  }
 
   // Intercept transaction capture API to handle offline caching
   if (url.pathname === '/api/transactions' && event.request.method === 'POST') {
     event.respondWith(
-      fetch(event.request.clone()).catch(async (error) => {
+      fetch(event.request.clone()).then(cleanRedirectResponse).catch(async (error) => {
         console.warn('Network request failed for POST transaction. Saving to IndexedDB...', error);
         try {
           const cloneReq = event.request.clone();
@@ -171,8 +218,8 @@ self.addEventListener('fetch', (event) => {
   // Fall back to cache only if connection fails.
   if (url.pathname.startsWith('/api/')) {
     event.respondWith(
-      fetch(event.request).catch(() => {
-        return caches.match(event.request);
+      fetch(event.request).then(cleanRedirectResponse).catch(() => {
+        return caches.match(event.request).then(cleanRedirectResponse);
       })
     );
     return;
@@ -182,7 +229,7 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
       if (cachedResponse) {
-        return cachedResponse;
+        return cleanRedirectResponse(cachedResponse);
       }
       return fetch(event.request).then((networkResponse) => {
         // Cache successful GET requests for static assets
@@ -192,11 +239,12 @@ self.addEventListener('fetch', (event) => {
             cache.put(event.request, cacheCopy);
           });
         }
-        return networkResponse;
+        return cleanRedirectResponse(networkResponse);
       });
     }).catch(() => {
       // Offline fallback for page navigations
-      return caches.match('/');
+      return caches.match('/').then(cleanRedirectResponse);
     })
   );
 });
+

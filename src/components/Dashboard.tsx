@@ -1041,7 +1041,7 @@ export default function Dashboard({
               inputMode="decimal"
               value={editAmount}
               onChange={(e) => setEditAmount(e.target.value)}
-              className="w-full bg-zinc-900/60 border border-zinc-900 focus:border-zinc-500 rounded-xl px-4 py-2.5 text-sm font-semibold text-white focus:outline-none"
+              className="w-full bg-zinc-900/60 border border-zinc-900 focus:border-zinc-500 rounded-xl px-4 h-11 py-0 text-sm font-semibold text-white focus:outline-none"
             />
           </div>
 
@@ -1053,7 +1053,7 @@ export default function Dashboard({
               type="text"
               value={editNote}
               onChange={(e) => setEditNote(e.target.value)}
-              className="w-full bg-zinc-900/60 border border-zinc-900 focus:border-zinc-500 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none"
+              className="w-full bg-zinc-900/60 border border-zinc-900 focus:border-zinc-500 rounded-xl px-4 h-11 py-0 text-sm text-white focus:outline-none"
             />
           </div>
 
@@ -1065,7 +1065,7 @@ export default function Dashboard({
               type="date"
               value={editDate}
               onChange={(e) => setEditDate(e.target.value)}
-              className="w-full bg-zinc-900/60 border border-zinc-900 focus:border-zinc-500 rounded-xl px-4 py-2.5 text-sm font-semibold text-white focus:outline-none"
+              className="w-full bg-zinc-900/60 border border-zinc-900 focus:border-zinc-500 rounded-xl px-4 h-11 py-0 text-sm font-semibold text-white focus:outline-none"
             />
           </div>
 
@@ -1109,7 +1109,7 @@ export default function Dashboard({
               <select
                 value={editCategory}
                 onChange={(e) => setEditCategory(e.target.value)}
-                className="w-full bg-zinc-900/60 border border-zinc-900 focus:border-zinc-500 rounded-xl px-4 py-2.5 text-sm font-semibold text-white focus:outline-none premium-select"
+                className="w-full bg-zinc-900/60 border border-zinc-900 focus:border-zinc-500 rounded-xl px-4 h-11 py-0 text-sm font-semibold text-white focus:outline-none premium-select"
               >
                 {(activeCategories.length > 0 ? activeCategories : CATEGORIES).map((cat) => (
                   <option key={cat} value={cat} className="bg-zinc-950 text-white font-medium">
