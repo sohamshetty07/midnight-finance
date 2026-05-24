@@ -713,9 +713,9 @@ export default function Wallet({ onRefresh }: WalletProps) {
             </div>
 
             {/* Row 2: Amount & Frequency (Grid) */}
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="text-[8px] font-bold tracking-widest text-zinc-500 uppercase block mb-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+              <div className="w-full">
+                <label className="text-[8px] font-bold tracking-widest text-zinc-500 uppercase block mb-1 break-words whitespace-normal">
                   Amount
                 </label>
                 <input
@@ -727,8 +727,8 @@ export default function Wallet({ onRefresh }: WalletProps) {
                 />
               </div>
 
-              <div>
-                <label className="text-[8px] font-bold tracking-widest text-zinc-500 uppercase block mb-1">
+              <div className="w-full">
+                <label className="text-[8px] font-bold tracking-widest text-zinc-500 uppercase block mb-1 break-words whitespace-normal">
                   Frequency
                 </label>
                 <select
@@ -760,9 +760,9 @@ export default function Wallet({ onRefresh }: WalletProps) {
             </div>
 
             {/* Row 4: Next Due Date & Payment Method (Grid) */}
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="text-[8px] font-bold tracking-widest text-zinc-500 uppercase block mb-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+              <div className="w-full">
+                <label className="text-[8px] font-bold tracking-widest text-zinc-500 uppercase block mb-1 break-words whitespace-normal">
                   Next Due Date
                 </label>
                 <input
@@ -773,8 +773,8 @@ export default function Wallet({ onRefresh }: WalletProps) {
                 />
               </div>
 
-              <div>
-                <label className="text-[8px] font-bold tracking-widest text-zinc-500 uppercase block mb-1">
+              <div className="w-full">
+                <label className="text-[8px] font-bold tracking-widest text-zinc-500 uppercase block mb-1 break-words whitespace-normal">
                   Payment Method
                 </label>
                 <select
@@ -836,9 +836,9 @@ export default function Wallet({ onRefresh }: WalletProps) {
         </h3>
 
         <form onSubmit={handleLogIncome} className="space-y-4 border border-zinc-900 rounded-2xl p-5 bg-zinc-950/20 backdrop-blur-sm">
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="text-[8px] font-bold tracking-widest text-zinc-500 uppercase block mb-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+            <div className="w-full">
+              <label className="text-[8px] font-bold tracking-widest text-zinc-500 uppercase block mb-1 break-words whitespace-normal">
                 AMOUNT (₹)
               </label>
               <input
@@ -850,8 +850,8 @@ export default function Wallet({ onRefresh }: WalletProps) {
               />
             </div>
 
-            <div>
-              <label className="text-[8px] font-bold tracking-widest text-zinc-500 uppercase block mb-1">
+            <div className="w-full">
+              <label className="text-[8px] font-bold tracking-widest text-zinc-500 uppercase block mb-1 break-words whitespace-normal">
                 INCOME CATEGORY
               </label>
               <select
@@ -1027,9 +1027,9 @@ export default function Wallet({ onRefresh }: WalletProps) {
         </h3>
 
         <form onSubmit={handleUpdateSettings} className="space-y-4 border border-zinc-900 rounded-2xl p-5 bg-zinc-950/20 backdrop-blur-sm">
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="text-[8px] font-bold tracking-widest text-zinc-500 uppercase block mb-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+            <div className="w-full">
+              <label className="text-[8px] font-bold tracking-widest text-zinc-500 uppercase block mb-1 break-words whitespace-normal">
                 BASE BANK BALANCE (₹)
               </label>
               <input
@@ -1040,8 +1040,8 @@ export default function Wallet({ onRefresh }: WalletProps) {
               />
             </div>
 
-            <div>
-              <label className="text-[8px] font-bold tracking-widest text-zinc-500 uppercase block mb-1">
+            <div className="w-full">
+              <label className="text-[8px] font-bold tracking-widest text-zinc-500 uppercase block mb-1 break-words whitespace-normal">
                 BASE CASH BALANCE (₹)
               </label>
               <input
