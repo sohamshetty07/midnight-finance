@@ -92,10 +92,10 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-col flex-1 h-[100dvh] overflow-hidden bg-black select-none max-w-md mx-auto border-x border-zinc-950 pb-20">
+    <div className="flex flex-col flex-1 h-[100dvh] overflow-hidden bg-black select-none max-w-md mx-auto border-x border-zinc-950">
       
       {/* Editorial Header (3-column layout ensures FINANCES is centered and actions align right) */}
-      <header className="px-6 pt-14 pb-4 grid grid-cols-3 items-center border-b border-zinc-950/80 bg-black z-20">
+      <header className="px-6 pb-4 pwa-header grid grid-cols-3 items-center border-b border-zinc-950/80 bg-black z-20">
         {/* Left column spacer */}
         <div></div>
         
@@ -169,7 +169,7 @@ export default function Home() {
       </main>
 
       {/* Premium Floating Bottom Navigation Bar */}
-      <nav className="fixed bottom-0 inset-x-0 bg-zinc-950/85 backdrop-blur-xl border-t border-zinc-900/60 pb-6 pt-3 px-12 flex justify-between items-center z-30 max-w-md mx-auto">
+      <nav className="fixed bottom-0 inset-x-0 bg-zinc-950/85 backdrop-blur-xl border-t border-zinc-900/60 pt-3 px-12 pwa-nav flex justify-between items-center z-30 max-w-md mx-auto">
         {/* Plus / Capture */}
         <button
           onClick={() => handleToggleView('capture')}

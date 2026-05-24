@@ -556,7 +556,7 @@ export default function Wallet({ onRefresh }: WalletProps) {
   }
 
   return (
-    <div className="flex-1 flex flex-col p-6 overflow-y-auto max-h-[85vh] space-y-8 select-none">
+    <div className="flex-1 flex flex-col p-6 overflow-y-auto pwa-scroll-container space-y-8 select-none">
       
       {/* SECTION 1: Subscriptions & Upcoming Bills */}
       <section className="space-y-4 pb-4">
@@ -734,7 +734,7 @@ export default function Wallet({ onRefresh }: WalletProps) {
                 <select
                   value={subCategory}
                   onChange={(e) => setSubCategory(e.target.value)}
-                  className="w-full bg-zinc-900/50 border border-zinc-900 focus:border-zinc-500 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+                  className="w-full bg-zinc-900/50 border border-zinc-900 focus:border-zinc-500 rounded-xl px-3 py-2 text-xs text-white focus:outline-none premium-select"
                 >
                   {categories.filter(c => c.type === 'expense' && c.isActive).map(c => (
                     <option key={c._id} value={c.name}>{c.name}</option>
@@ -749,7 +749,7 @@ export default function Wallet({ onRefresh }: WalletProps) {
                 <select
                   value={subFrequency}
                   onChange={(e) => setSubFrequency(e.target.value as any)}
-                  className="w-full bg-zinc-900/50 border border-zinc-900 focus:border-zinc-500 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+                  className="w-full bg-zinc-900/50 border border-zinc-900 focus:border-zinc-500 rounded-xl px-3 py-2 text-xs text-white focus:outline-none premium-select"
                 >
                   <option value="weekly">WEEKLY</option>
                   <option value="monthly">MONTHLY</option>
@@ -778,7 +778,7 @@ export default function Wallet({ onRefresh }: WalletProps) {
                 <select
                   value={subPaymentMethod}
                   onChange={(e) => setSubPaymentMethod(e.target.value as any)}
-                  className="w-full bg-zinc-900/50 border border-zinc-900 focus:border-zinc-500 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+                  className="w-full bg-zinc-900/50 border border-zinc-900 focus:border-zinc-500 rounded-xl px-3 py-2 text-xs text-white focus:outline-none premium-select"
                 >
                   <option value="UPI">UPI</option>
                   <option value="Cash">CASH</option>
@@ -855,7 +855,7 @@ export default function Wallet({ onRefresh }: WalletProps) {
               <select
                 value={incomeCategory}
                 onChange={(e) => setIncomeCategory(e.target.value)}
-                className="w-full bg-zinc-900/60 border border-zinc-900 focus:border-zinc-500 rounded-xl px-3 py-2 text-xs font-semibold text-white focus:outline-none"
+                className="w-full bg-zinc-900/60 border border-zinc-900 focus:border-zinc-500 rounded-xl px-3 py-2 text-xs font-semibold text-white focus:outline-none premium-select"
               >
                 <option value="Salary" className="bg-zinc-950 text-white font-medium">Salary</option>
                 <option value="Refund" className="bg-zinc-950 text-white font-medium">Refund</option>
@@ -946,7 +946,7 @@ export default function Wallet({ onRefresh }: WalletProps) {
           <select
             value={newCatType}
             onChange={(e) => setNewCatType(e.target.value as any)}
-            className="bg-zinc-905 border border-zinc-900 focus:border-zinc-500 rounded-xl px-2 py-2 text-[10px] font-bold text-white focus:outline-none"
+            className="bg-zinc-905 border border-zinc-900 focus:border-zinc-500 rounded-xl px-2 py-2 text-[10px] font-bold text-white focus:outline-none premium-select-compact"
           >
             <option value="expense">EXPENSE</option>
             <option value="income">INCOME</option>

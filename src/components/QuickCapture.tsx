@@ -597,7 +597,7 @@ export default function QuickCapture({ onTransactionLogged }: QuickCaptureProps)
   const displayCategories = categories.length > 0 ? categories : FALLBACK_CATEGORIES;
 
   return (
-    <div className="flex-1 flex flex-col justify-between p-6 relative select-none">
+    <div className="flex-1 flex flex-col justify-between p-6 pwa-capture-container relative select-none">
       {/* Top half: The Canvas */}
       <div className="flex-1 flex flex-col justify-center items-center pb-4 min-h-[25vh]">
         <span className="text-zinc-500 uppercase tracking-widest text-[10px] font-medium mb-2 animate-pulse">

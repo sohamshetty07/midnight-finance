@@ -636,7 +636,7 @@ export default function Dashboard({
   };
 
   return (
-    <div className="flex-1 flex flex-col p-6 overflow-y-auto max-h-[85vh] relative space-y-6">
+    <div className="flex-1 flex flex-col p-6 overflow-y-auto pwa-scroll-container relative space-y-6">
       
       {/* 1. Time Segmentation Toggle */}
       <div className="flex justify-center mt-1">
@@ -1109,7 +1109,7 @@ export default function Dashboard({
               <select
                 value={editCategory}
                 onChange={(e) => setEditCategory(e.target.value)}
-                className="w-full bg-zinc-900/60 border border-zinc-900 focus:border-zinc-500 rounded-xl px-4 py-2.5 text-sm font-semibold text-white focus:outline-none"
+                className="w-full bg-zinc-900/60 border border-zinc-900 focus:border-zinc-500 rounded-xl px-4 py-2.5 text-sm font-semibold text-white focus:outline-none premium-select"
               >
                 {(activeCategories.length > 0 ? activeCategories : CATEGORIES).map((cat) => (
                   <option key={cat} value={cat} className="bg-zinc-950 text-white font-medium">

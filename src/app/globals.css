@@ -41,3 +41,44 @@ html, body {
   left: 0;
   touch-action: manipulation;
 }
+
+/* Custom PWA Safe Area Utilities */
+.pwa-header {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 14px);
+}
+
+.pwa-nav {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+}
+
+.pwa-capture-container {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 76px);
+}
+
+.pwa-scroll-container {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 80px);
+}
+
+/* Custom premium custom select dropdown arrow styling */
+.premium-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23a1a1aa%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%2F%3E%3C%2Fsvg%3E");
+  background-position: right 12px center;
+  background-size: 10px;
+  background-repeat: no-repeat;
+  padding-right: 2rem !important; /* clear the arrow */
+}
+
+/* A compact version for smaller select components */
+.premium-select-compact {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23a1a1aa%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%2F%3E%3C%2Fsvg%3E");
+  background-position: right 6px center;
+  background-size: 8px;
+  background-repeat: no-repeat;
+  padding-right: 1.5rem !important; /* clear the arrow */
+}
