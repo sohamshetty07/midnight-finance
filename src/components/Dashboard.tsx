@@ -1005,9 +1005,21 @@ export default function Dashboard({
         )}
       </div>
 
+      {/* Backdrop overlay for Edit sheet */}
+      {showEditSheet && editingTransaction && !isEditSplitMode && (
+        <div
+          onClick={() => {
+            triggerHaptic('tap');
+            setShowEditSheet(false);
+            setEditingTransaction(null);
+          }}
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-30"
+        />
+      )}
+
       {/* Details & Edit Bottom Sheet Drawer */}
       <div
-        className={`fixed inset-x-0 bottom-0 z-40 bg-zinc-950/90 backdrop-blur-2xl border-t border-zinc-900 rounded-t-[32px] p-6 pb-8 transition-transform duration-500 ease-out transform ${
+        className={`fixed inset-x-0 bottom-0 z-40 bg-zinc-950/90 backdrop-blur-2xl border-t border-zinc-900 rounded-t-[32px] p-6 max-h-[85vh] flex flex-col transition-transform duration-500 ease-out transform ${
           showEditSheet && editingTransaction && !isEditSplitMode ? 'translate-y-0' : 'translate-y-full'
         }`}
       >
@@ -1030,8 +1042,9 @@ export default function Dashboard({
           </button>
         </div>
 
-        {/* Edit Form */}
-        <div className="space-y-4 mb-6">
+        <div className="flex-1 overflow-y-auto overscroll-contain pb-24 pr-1 space-y-6" style={{ WebkitOverflowScrolling: 'touch' }}>
+          {/* Edit Form */}
+          <div className="space-y-4 mb-6">
           <div>
             <label className="text-[8px] font-bold tracking-widest text-zinc-500 uppercase block mb-1">
               AMOUNT (₹)
@@ -1176,14 +1189,28 @@ export default function Dashboard({
             <span className="text-[9px] uppercase tracking-widest font-extrabold">SAVE CHANGES</span>
           </button>
         </div>
+        </div>
       </div>
+
+      {/* Backdrop overlay for Splits edit sheet */}
+      {isEditSplitMode && (
+        <div
+          onClick={() => {
+            triggerHaptic('tap');
+            setIsEditSplitMode(false);
+          }}
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-45"
+        />
+      )}
 
       {/* Splits edit config overlay */}
       <div
-        className={`fixed inset-x-0 bottom-0 z-50 bg-zinc-950/95 backdrop-blur-2xl border-t border-zinc-900 rounded-t-[32px] p-6 pb-8 transition-transform duration-500 ease-out transform ${
+        className={`fixed inset-x-0 bottom-0 z-50 bg-zinc-950/95 backdrop-blur-2xl border-t border-zinc-900 rounded-t-[32px] p-6 max-h-[85vh] flex flex-col transition-transform duration-500 ease-out transform ${
           isEditSplitMode ? 'translate-y-0' : 'translate-y-full'
         }`}
       >
+        <div className="w-12 h-1 bg-zinc-800 rounded-full mx-auto mb-6" />
+
         <div className="flex justify-between items-center mb-6">
           <div>
             <h3 className="text-xs font-bold uppercase tracking-widest text-white">
@@ -1204,78 +1231,92 @@ export default function Dashboard({
           </button>
         </div>
 
-        <div className="space-y-3.5 max-h-[35vh] overflow-y-auto pr-1 mb-6">
-          {activeCategories.filter(c => c !== 'ATM Withdrawal').map((cat) => (
-            <div key={cat} className="flex justify-between items-center bg-zinc-900/30 p-3 rounded-xl border border-zinc-900/60">
-              <span className="text-xs font-bold text-zinc-300">{cat}</span>
-              <div className="flex items-center gap-2">
-                <span className="text-xs text-zinc-600">₹</span>
-                <input
-                  type="number"
-                  inputMode="decimal"
-                  placeholder="0.00"
-                  value={editSplitAmounts[cat] || ''}
-                  onChange={(e) => {
-                    setEditSplitAmounts({
-                      ...editSplitAmounts,
-                      [cat]: e.target.value,
-                    });
-                  }}
-                  className="w-24 bg-transparent border-b border-zinc-800 focus:border-zinc-500 text-right text-xs py-1 text-zinc-100 placeholder-zinc-800 focus:outline-none"
-                />
+        <div className="flex-1 overflow-y-auto overscroll-contain pb-24 pr-1 space-y-6" style={{ WebkitOverflowScrolling: 'touch' }}>
+          <div className="space-y-3.5">
+            {activeCategories.filter(c => c !== 'ATM Withdrawal').map((cat) => (
+              <div key={cat} className="flex justify-between items-center bg-zinc-900/30 p-3 rounded-xl border border-zinc-900/60">
+                <span className="text-xs font-bold text-zinc-300">{cat}</span>
+                <div className="flex items-center gap-2">
+                  <span className="text-xs text-zinc-650">₹</span>
+                  <input
+                    type="number"
+                    inputMode="decimal"
+                    placeholder="0.00"
+                    value={editSplitAmounts[cat] || ''}
+                    onChange={(e) => {
+                      setEditSplitAmounts({
+                        ...editSplitAmounts,
+                        [cat]: e.target.value,
+                      });
+                    }}
+                    className="w-24 bg-transparent border-b border-zinc-800 focus:border-zinc-500 text-right text-xs py-1 text-zinc-100 placeholder-zinc-800 focus:outline-none"
+                  />
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
 
-        {(() => {
-          const total = parseFloat(editAmount || '0') || 0;
-          const allocatedSum = Object.values(editSplitAmounts).reduce(
-            (sum, val) => sum + (parseFloat(val) || 0),
-            0
-          );
-          const remaining = total - allocatedSum;
-          const isValid = Math.abs(remaining) < 0.05;
+          {(() => {
+            const total = parseFloat(editAmount || '0') || 0;
+            const allocatedSum = Object.values(editSplitAmounts).reduce(
+              (sum, val) => sum + (parseFloat(val) || 0),
+              0
+            );
+            const remaining = total - allocatedSum;
+            const isValid = Math.abs(remaining) < 0.05;
 
-          return (
-            <div className="space-y-4">
-              <div className="flex justify-between items-center px-2">
-                <span className="text-[9px] text-zinc-500 uppercase tracking-widest font-bold">
-                  {isValid ? 'ALL ALLOCATED' : remaining > 0 ? 'REMAINING' : 'OVER ALLOCATED'}
-                </span>
-                <span
-                  className={`text-xs font-extrabold ${
+            return (
+              <div className="space-y-4">
+                <div className="flex justify-between items-center px-2">
+                  <span className="text-[9px] text-zinc-500 uppercase tracking-widest font-bold">
+                    {isValid ? 'ALL ALLOCATED' : remaining > 0 ? 'REMAINING' : 'OVER ALLOCATED'}
+                  </span>
+                  <span
+                    className={`text-xs font-extrabold ${
+                      isValid
+                        ? 'text-accent'
+                        : remaining > 0
+                        ? 'text-zinc-400'
+                        : 'text-accent-terracotta'
+                    }`}
+                  >
+                    ₹{Math.abs(remaining).toFixed(2)}
+                  </span>
+                </div>
+
+                <button
+                  onClick={saveEditSplits}
+                  className={`w-full py-3.5 rounded-2xl flex items-center justify-center gap-1.5 transition-all ${
                     isValid
-                      ? 'text-accent'
-                      : remaining > 0
-                      ? 'text-zinc-400'
-                      : 'text-accent-terracotta'
+                      ? 'bg-accent text-black font-bold hover:bg-accent-hover active:scale-95'
+                      : 'bg-zinc-900 text-zinc-600 border border-zinc-850 cursor-not-allowed'
                   }`}
+                  disabled={!isValid}
                 >
-                  ₹{Math.abs(remaining).toFixed(2)}
-                </span>
+                  <Check className="w-4 h-4 font-bold" />
+                  <span className="text-[10px] uppercase tracking-widest font-extrabold">SAVE EDIT SPLIT</span>
+                </button>
               </div>
-
-              <button
-                onClick={saveEditSplits}
-                className={`w-full py-3.5 rounded-2xl flex items-center justify-center gap-1.5 transition-all ${
-                  isValid
-                    ? 'bg-accent text-black font-bold hover:bg-accent-hover active:scale-95'
-                    : 'bg-zinc-900 text-zinc-600 border border-zinc-850 cursor-not-allowed'
-                }`}
-                disabled={!isValid}
-              >
-                <Check className="w-4 h-4 font-bold" />
-                <span className="text-[10px] uppercase tracking-widest font-extrabold">SAVE EDIT SPLIT</span>
-              </button>
-            </div>
-          );
-        })()}
+            );
+          })()}
+        </div>
       </div>
+
+      {/* Backdrop overlay for Category Drilldown sheet */}
+      {showDrillDownSheet && selectedDrillDownCategory && (
+        <div
+          onClick={() => {
+            triggerHaptic('tap');
+            setShowDrillDownSheet(false);
+            setSelectedDrillDownCategory(null);
+          }}
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-30"
+        />
+      )}
 
       {/* Category Drill-down Bottom Sheet Drawer */}
       <div
-        className={`fixed inset-x-0 bottom-0 z-45 bg-zinc-950/95 backdrop-blur-2xl border-t border-zinc-900 rounded-t-[32px] p-6 pb-8 transition-transform duration-500 ease-out transform ${
+        className={`fixed inset-x-0 bottom-0 z-40 bg-zinc-950/95 backdrop-blur-2xl border-t border-zinc-900 rounded-t-[32px] p-6 max-h-[85vh] flex flex-col transition-transform duration-500 ease-out transform ${
           showDrillDownSheet && selectedDrillDownCategory ? 'translate-y-0' : 'translate-y-full'
         }`}
       >
@@ -1304,7 +1345,10 @@ export default function Dashboard({
         </div>
 
         {/* Scrollable transactions list */}
-        <div className="max-h-[50vh] overflow-y-auto space-y-6 pr-1">
+        <div 
+          className="flex-1 overflow-y-auto overscroll-contain space-y-6 pr-1 pb-24"
+          style={{ WebkitOverflowScrolling: 'touch' }}
+        >
           {Object.keys(getDrillDownGroupedTransactions()).length === 0 ? (
             <div className="text-center py-12 border border-dashed border-zinc-900 rounded-2xl">
               <span className="text-xs text-zinc-650 uppercase tracking-wider block">
