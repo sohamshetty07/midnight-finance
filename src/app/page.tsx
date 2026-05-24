@@ -131,8 +131,8 @@ export default function Home() {
         
         {/* Capture View */}
         <div
-          className={`flex-1 flex flex-col transition-all duration-300 ease-in-out ${
-            viewMode === 'capture' ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4 pointer-events-none absolute inset-0'
+          className={`absolute inset-0 flex flex-col transition-all duration-300 ease-in-out ${
+            viewMode === 'capture' ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4 pointer-events-none'
           }`}
         >
           {viewMode === 'capture' && (
@@ -142,8 +142,8 @@ export default function Home() {
 
         {/* Intelligence (Dashboard) View */}
         <div
-          className={`flex-1 flex flex-col transition-all duration-300 ease-in-out ${
-            viewMode === 'intelligence' ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4 pointer-events-none absolute inset-0'
+          className={`absolute inset-0 flex flex-col transition-all duration-300 ease-in-out ${
+            viewMode === 'intelligence' ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4 pointer-events-none'
           }`}
         >
           {viewMode === 'intelligence' && (
@@ -158,8 +158,8 @@ export default function Home() {
 
         {/* Wallet & Settings View */}
         <div
-          className={`flex-1 flex flex-col transition-all duration-300 ease-in-out ${
-            viewMode === 'wallet' ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4 pointer-events-none absolute inset-0'
+          className={`absolute inset-0 flex flex-col transition-all duration-300 ease-in-out ${
+            viewMode === 'wallet' ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4 pointer-events-none'
           }`}
         >
           {viewMode === 'wallet' && (

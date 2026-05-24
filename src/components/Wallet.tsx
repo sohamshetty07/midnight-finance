@@ -556,7 +556,7 @@ export default function Wallet({ onRefresh }: WalletProps) {
   }
 
   return (
-    <div className="flex-1 flex flex-col p-6 overflow-y-auto pwa-scroll-container space-y-8 select-none">
+    <div className="flex-1 flex flex-col p-4 pb-6 overflow-y-auto pwa-scroll-container space-y-8 select-none">
       
       {/* SECTION 1: Subscriptions & Upcoming Bills */}
       <section className="space-y-4 pb-4">
@@ -698,20 +698,22 @@ export default function Wallet({ onRefresh }: WalletProps) {
           </span>
 
           <form onSubmit={handleCreateSubscription} className="space-y-3.5">
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="text-[8px] font-bold tracking-widest text-zinc-500 uppercase block mb-1">
-                  Name
-                </label>
-                <input
-                  type="text"
-                  placeholder="e.g. Netflix..."
-                  value={subName}
-                  onChange={(e) => setSubName(e.target.value)}
-                  className="w-full bg-zinc-900/50 border border-zinc-900 focus:border-zinc-500 rounded-xl px-3 h-10 py-0 text-xs text-white focus:outline-none"
-                />
-              </div>
+            {/* Row 1: Name (Full Width) */}
+            <div>
+              <label className="text-[8px] font-bold tracking-widest text-zinc-500 uppercase block mb-1">
+                Name
+              </label>
+              <input
+                type="text"
+                placeholder="e.g. Netflix..."
+                value={subName}
+                onChange={(e) => setSubName(e.target.value)}
+                className="w-full bg-zinc-900/50 border border-zinc-900 focus:border-zinc-500 rounded-xl px-3 h-10 py-0 text-xs text-white focus:outline-none"
+              />
+            </div>
 
+            {/* Row 2: Amount & Frequency (Grid) */}
+            <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="text-[8px] font-bold tracking-widest text-zinc-500 uppercase block mb-1">
                   Amount
@@ -723,23 +725,6 @@ export default function Wallet({ onRefresh }: WalletProps) {
                   onChange={(e) => setSubAmount(e.target.value)}
                   className="w-full bg-zinc-900/50 border border-zinc-900 focus:border-zinc-500 rounded-xl px-3 h-10 py-0 text-xs text-white focus:outline-none"
                 />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="text-[8px] font-bold tracking-widest text-zinc-500 uppercase block mb-1">
-                  Category
-                </label>
-                <select
-                  value={subCategory}
-                  onChange={(e) => setSubCategory(e.target.value)}
-                  className="w-full bg-zinc-900/50 border border-zinc-900 focus:border-zinc-500 rounded-xl px-3 h-10 py-0 text-xs text-white focus:outline-none premium-select"
-                >
-                  {categories.filter(c => c.type === 'expense' && c.isActive).map(c => (
-                    <option key={c._id} value={c.name}>{c.name}</option>
-                  ))}
-                </select>
               </div>
 
               <div>
@@ -758,6 +743,23 @@ export default function Wallet({ onRefresh }: WalletProps) {
               </div>
             </div>
 
+            {/* Row 3: Category (Full Width) */}
+            <div>
+              <label className="text-[8px] font-bold tracking-widest text-zinc-500 uppercase block mb-1">
+                Category
+              </label>
+              <select
+                value={subCategory}
+                onChange={(e) => setSubCategory(e.target.value)}
+                className="w-full bg-zinc-900/50 border border-zinc-900 focus:border-zinc-500 rounded-xl px-3 h-10 py-0 text-xs text-white focus:outline-none premium-select"
+              >
+                {categories.filter(c => c.type === 'expense' && c.isActive).map(c => (
+                  <option key={c._id} value={c.name}>{c.name}</option>
+                ))}
+              </select>
+            </div>
+
+            {/* Row 4: Next Due Date & Payment Method (Grid) */}
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="text-[8px] font-bold tracking-widest text-zinc-500 uppercase block mb-1">
