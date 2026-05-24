@@ -556,7 +556,7 @@ export default function Wallet({ onRefresh }: WalletProps) {
   }
 
   return (
-    <div className="flex-1 flex flex-col p-4 pb-6 overflow-y-auto pwa-scroll-container space-y-8 select-none">
+    <div className="w-full flex flex-col space-y-8 select-none">
       
       {/* SECTION 1: Subscriptions & Upcoming Bills */}
       <section className="space-y-4 pb-4">

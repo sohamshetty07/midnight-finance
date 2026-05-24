@@ -597,7 +597,7 @@ export default function QuickCapture({ onTransactionLogged }: QuickCaptureProps)
   const displayCategories = categories.length > 0 ? categories : FALLBACK_CATEGORIES;
 
   return (
-    <div className="flex-1 flex flex-col justify-between p-6 pwa-capture-container relative select-none">
+    <div className="w-full flex flex-col justify-between py-6 relative select-none">
       {/* Top half: The Canvas */}
       <div className="flex-1 flex flex-col justify-center items-center pb-4 min-h-[25vh]">
         <span className="text-zinc-500 uppercase tracking-widest text-[10px] font-medium mb-2 animate-pulse">
@@ -705,7 +705,7 @@ export default function QuickCapture({ onTransactionLogged }: QuickCaptureProps)
 
       {/* Sleek bottom sheet drawer overlay (glides up when proceed clicked) */}
       <div
-        className={`fixed inset-x-0 bottom-0 z-40 bg-zinc-950/90 backdrop-blur-2xl border-t border-zinc-900 rounded-t-[32px] p-6 pb-8 transition-transform duration-500 ease-out transform ${
+        className={`fixed inset-x-0 bottom-0 z-40 bg-zinc-950/90 backdrop-blur-2xl border-t border-zinc-900 rounded-t-[32px] p-6 pb-[calc(env(safe-area-inset-bottom,0px)+96px)] max-h-[80vh] overflow-y-auto transition-transform duration-500 ease-out transform ${
           isSheetOpen && !isSplitMode ? 'translate-y-0' : 'translate-y-full'
         }`}
       >
@@ -817,7 +817,7 @@ export default function QuickCapture({ onTransactionLogged }: QuickCaptureProps)
 
       {/* Split transaction interface (Bottom sheet overlay) */}
       <div
-        className={`fixed inset-x-0 bottom-0 z-50 bg-zinc-950/95 backdrop-blur-2xl border-t border-zinc-900 rounded-t-[32px] p-6 pb-8 transition-transform duration-500 ease-out transform ${
+        className={`fixed inset-x-0 bottom-0 z-40 bg-zinc-950/95 backdrop-blur-2xl border-t border-zinc-900 rounded-t-[32px] p-6 pb-[calc(env(safe-area-inset-bottom,0px)+96px)] max-h-[80vh] overflow-y-auto transition-transform duration-500 ease-out transform ${
           isSplitMode ? 'translate-y-0' : 'translate-y-full'
         }`}
       >

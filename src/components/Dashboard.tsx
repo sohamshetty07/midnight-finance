@@ -636,7 +636,7 @@ export default function Dashboard({
   };
 
   return (
-    <div className="flex-1 flex flex-col p-6 overflow-y-auto pwa-scroll-container relative space-y-6">
+    <div className="w-full flex flex-col relative space-y-6">
       
       {/* 1. Time Segmentation Toggle */}
       <div className="flex justify-center mt-1">

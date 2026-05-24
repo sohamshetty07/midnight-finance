@@ -92,7 +92,7 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-col flex-1 h-[100dvh] overflow-hidden bg-black select-none max-w-md mx-auto border-x border-zinc-950">
+    <div className="flex flex-col min-h-screen bg-black select-none border-x border-zinc-950">
       
       {/* Editorial Header (3-column layout ensures FINANCES is centered and actions align right) */}
       <header className="px-6 pb-4 pwa-header grid grid-cols-3 items-center border-b border-zinc-950/80 bg-black z-20">
@@ -127,49 +127,31 @@ export default function Home() {
       </header>
 
       {/* Main View Area */}
-      <main className="flex-1 flex flex-col overflow-hidden relative">
+      <main className="w-full max-w-md mx-auto px-4 sm:px-6 pb-24 pt-[env(safe-area-inset-top,0px)] relative">
         
         {/* Capture View */}
-        <div
-          className={`absolute inset-0 flex flex-col transition-all duration-300 ease-in-out ${
-            viewMode === 'capture' ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4 pointer-events-none'
-          }`}
-        >
-          {viewMode === 'capture' && (
-            <QuickCapture onTransactionLogged={handleTransactionLogged} />
-          )}
+        <div className={viewMode === 'capture' ? 'block' : 'hidden'}>
+          <QuickCapture onTransactionLogged={handleTransactionLogged} />
         </div>
 
         {/* Intelligence (Dashboard) View */}
-        <div
-          className={`absolute inset-0 flex flex-col transition-all duration-300 ease-in-out ${
-            viewMode === 'intelligence' ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4 pointer-events-none'
-          }`}
-        >
-          {viewMode === 'intelligence' && (
-            <Dashboard
-              refreshTrigger={refreshTrigger}
-              onRefresh={() => setRefreshTrigger(t => t + 1)}
-              timeFilter={timeFilter}
-              onTimeFilterChange={setTimeFilter}
-            />
-          )}
+        <div className={viewMode === 'intelligence' ? 'block' : 'hidden'}>
+          <Dashboard
+            refreshTrigger={refreshTrigger}
+            onRefresh={() => setRefreshTrigger(t => t + 1)}
+            timeFilter={timeFilter}
+            onTimeFilterChange={setTimeFilter}
+          />
         </div>
 
         {/* Wallet & Settings View */}
-        <div
-          className={`absolute inset-0 flex flex-col transition-all duration-300 ease-in-out ${
-            viewMode === 'wallet' ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4 pointer-events-none'
-          }`}
-        >
-          {viewMode === 'wallet' && (
-            <Wallet onRefresh={() => setRefreshTrigger(t => t + 1)} />
-          )}
+        <div className={viewMode === 'wallet' ? 'block' : 'hidden'}>
+          <Wallet onRefresh={() => setRefreshTrigger(t => t + 1)} />
         </div>
       </main>
 
       {/* Premium Floating Bottom Navigation Bar */}
-      <nav className="fixed bottom-0 inset-x-0 bg-zinc-950/85 backdrop-blur-xl border-t border-zinc-900/60 pt-3 px-12 pwa-nav flex justify-between items-center z-30 max-w-md mx-auto">
+      <nav className="fixed bottom-0 inset-x-0 bg-zinc-950/85 backdrop-blur-xl border-t border-zinc-900/60 pt-3 px-12 pwa-nav flex justify-between items-center z-50 max-w-md mx-auto">
         {/* Plus / Capture */}
         <button
           onClick={() => handleToggleView('capture')}
